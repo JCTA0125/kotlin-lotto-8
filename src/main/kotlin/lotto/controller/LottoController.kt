@@ -8,6 +8,7 @@ import lotto.view.OutputView
 class LottoController {
     fun run() {
         val count = getPriceInput()
+        val lottos = purchaseLottos(count)
     }
 
     fun getPriceInput(): Int {
@@ -20,5 +21,9 @@ class LottoController {
                 println(e.message)
             }
         }
+    }
+
+    fun purchaseLottos(count: Int): List<Lotto> {
+        return List(count) { LottoGenerator.generate() }
     }
 }
