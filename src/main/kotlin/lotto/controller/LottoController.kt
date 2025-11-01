@@ -9,6 +9,7 @@ class LottoController {
     fun run() {
         val count = getPriceInput()
         val lottos = purchaseLottos(count)
+        OutputView.printPurchasedLottos(lottos)
     }
 
     fun getPriceInput(): Int {

@@ -1,7 +1,14 @@
 package lotto.view
 
+import lotto.Lotto
+
 object OutputView {
     fun printPriceInputMessage() {
         println("구입금액을 입력해 주세요.")
+    }
+
+    fun printPurchasedLottos(lottos: List<Lotto>) {
+        println("${lottos.size}개를 구매했습니다.")
+        lottos.forEach { it.printLotto() }
     }
 }
