@@ -1,6 +1,7 @@
 package lotto.controller
 
 import lotto.Lotto
+import lotto.model.LottoCalculator
 import lotto.model.LottoGenerator
 import lotto.view.InputView
 import lotto.view.OutputView
@@ -12,6 +13,8 @@ class LottoController {
         OutputView.printPurchasedLottos(lottos)
         val winningNumber = getWinningNumber()
         val bonusNumber = getBonusNumber(winningNumber)
+
+        val calculator = LottoCalculator(lottos, winningNumber, bonusNumber)
     }
 
     fun getPriceInput(): Int {
