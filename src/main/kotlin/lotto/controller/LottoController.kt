@@ -15,7 +15,9 @@ class LottoController {
         val bonusNumber = getBonusNumber(winningNumber)
 
         val calculator = LottoCalculator(lottos, winningNumber, bonusNumber)
-        OutputView.printMatchResult(calculator.calculate())
+        val winningResult = calculator.calculate()
+        OutputView.printMatchResult(winningResult)
+        OutputView.printRateOfReturn(calculator.calculateRateOfReturn(winningResult, count * 1000))
     }
 
     fun getPriceInput(): Int {

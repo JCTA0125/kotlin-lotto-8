@@ -29,4 +29,8 @@ object OutputView {
             println("${rank.description} - ${count}개")
         }
     }
+
+    fun printRateOfReturn(rate: Double) {
+        println("총 수익률은 ${"%.1f".format(rate)}%입니다.")
+    }
 }
