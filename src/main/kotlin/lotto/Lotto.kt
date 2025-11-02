@@ -1,9 +1,11 @@
 package lotto
 
+import lotto.util.ErrorMessages
+
 class Lotto(private val numbers: List<Int>) {
     init {
-        require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
-        require(numbers.distinct().size == numbers.size) { "[ERROR] 당첨 번호는 모두 달라야 합니다." }
+        require(numbers.size == 6) { ErrorMessages.format(ErrorMessages.LOTTO_SIZE) }
+        require(numbers.distinct().size == numbers.size) { ErrorMessages.format(ErrorMessages.DUPLICATE_NUMBERS) }
     }
 
     fun matchCount(winningNumbers: List<Int>): Int {
@@ -14,5 +16,7 @@ class Lotto(private val numbers: List<Int>) {
         return number in numbers
     }
 
-    fun printLotto() { println(numbers) }
+    fun printLotto() {
+        println(numbers)
+    }
 }

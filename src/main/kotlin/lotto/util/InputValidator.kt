@@ -2,23 +2,27 @@ package lotto.util
 
 object InputValidator {
     fun validatePriceInput(input: String): Int {
-        require(input.all { it.isDigit() }) { "[ERROR] 숫자만 입력 가능합니다." }
+        require(input.all { it.isDigit() }) { ErrorMessages.format(ErrorMessages.INVALID_NUMBER) }
         val price = input.toInt()
-        require(price >= 1000) { "[ERROR] 최소 1000원 이상 입력해야 합니다." }
-        require(price % 1000 == 0) { "[ERROR] 1000원 단위로 입력해야 합니다." }
+        require(price >= 1000) { ErrorMessages.format(ErrorMessages.PRICE_MINIMUM) }
+        require(price % 1000 == 0) { ErrorMessages.format(ErrorMessages.INVALID_PRICE_UNIT) }
         return price
     }
 
     fun validateWinningNumberInput(input: String): List<Int> {
         val numbers = input.split(",")
-            .map { it.trim().toIntOrNull() ?: throw IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.") }
+            .map {
+                it.trim().toIntOrNull()
+                    ?: throw IllegalArgumentException(ErrorMessages.format(ErrorMessages.INVALID_NUMBER))
+            }
         return numbers
     }
 
     fun validateBonusNumberInput(input: String, winningNumber: List<Int>): Int {
-        val number = input.toIntOrNull() ?: throw IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.")
-        require(number !in winningNumber) { "[ERROR] 당첨 번호가 아닌 번호를 입력해야 합니다." }
-        require(number in 1..45) { "[ERROR] 1~45 사이의 숫자만 입력해야 합니다." }
+        val number =
+            input.toIntOrNull() ?: throw IllegalArgumentException(ErrorMessages.format(ErrorMessages.INVALID_NUMBER))
+        require(number !in winningNumber) { ErrorMessages.format(ErrorMessages.BONUS_DUPLICATE) }
+        require(number in 1..45) { ErrorMessages.format(ErrorMessages.OUT_OF_RANGE) }
         return number
     }
 }
