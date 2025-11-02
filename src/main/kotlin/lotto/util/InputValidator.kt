@@ -15,4 +15,11 @@ object InputValidator {
         require(numbers.size == 6) { "[ERROR] 당첨 번호는 6개여야 합니다." }
         return numbers
     }
+
+    fun validateBonusNumberInput(input: String, winningNumber: List<Int>): Int {
+        val number = input.toIntOrNull() ?: throw IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.")
+        require(number !in winningNumber) { "[ERROR] 당첨 번호가 아닌 번호를 입력해야 합니다." }
+        require(number in 1..45) { "[ERROR] 1~45 사이의 숫자만 입력해야 합니다." }
+        return number
+    }
 }

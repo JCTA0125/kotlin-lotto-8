@@ -10,6 +10,8 @@ class LottoController {
         val count = getPriceInput()
         val lottos = purchaseLottos(count)
         OutputView.printPurchasedLottos(lottos)
+        val winningNumber = getWinningNumber()
+        val bonusNumber = getBonusNumber(winningNumber)
     }
 
     fun getPriceInput(): Int {
@@ -28,11 +30,22 @@ class LottoController {
         return List(count) { LottoGenerator.generate() }
     }
 
-    fun getWinningNumber() {
+    fun getWinningNumber(): List<Int> {
         OutputView.printWinningNumberInputMessage()
         while (true) {
             try {
-                val winningNumber = InputView.readWinningNumberInput()
+                return InputView.readWinningNumberInput()
+            } catch (e: IllegalArgumentException) {
+                println(e.message)
+            }
+        }
+    }
+
+    fun getBonusNumber(winningNumber: List<Int>): Int {
+        OutputView.printBonusNumberInputMessage()
+        while (true) {
+            try {
+                return InputView.readBonusNumberInput(winningNumber)
             } catch (e: IllegalArgumentException) {
                 println(e.message)
             }

@@ -9,8 +9,13 @@ object InputView {
         return InputValidator.validatePriceInput(price)
     }
 
-    fun  readWinningNumberInput(): List<Int> {
+    fun readWinningNumberInput(): List<Int> {
         val winningNumber = Console.readLine()
         return InputValidator.validateWinningNumberInput(winningNumber)
+    }
+
+    fun readBonusNumberInput(winningNumber: List<Int>): Int {
+        val bonusNumber = Console.readLine()
+        return InputValidator.validateBonusNumberInput(bonusNumber, winningNumber)
     }
 }
