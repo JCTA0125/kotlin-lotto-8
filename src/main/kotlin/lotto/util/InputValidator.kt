@@ -1,5 +1,7 @@
 package lotto.util
 
+import lotto.Lotto
+
 object InputValidator {
     fun validatePriceInput(input: String): Int {
         require(input.all { it.isDigit() }) { ErrorMessages.format(ErrorMessages.INVALID_NUMBER) }
@@ -15,6 +17,7 @@ object InputValidator {
                 it.trim().toIntOrNull()
                     ?: throw IllegalArgumentException(ErrorMessages.format(ErrorMessages.INVALID_NUMBER))
             }
+        Lotto(numbers)
         return numbers
     }
 
