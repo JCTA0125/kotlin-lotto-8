@@ -8,4 +8,9 @@ object InputView {
         val price = Console.readLine()
         return InputValidator.validatePriceInput(price)
     }
+
+    fun  readWinningNumberInput(): List<Int> {
+        val winningNumber = Console.readLine()
+        return InputValidator.validateWinningNumberInput(winningNumber)
+    }
 }

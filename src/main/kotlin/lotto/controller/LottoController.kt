@@ -27,4 +27,15 @@ class LottoController {
     fun purchaseLottos(count: Int): List<Lotto> {
         return List(count) { LottoGenerator.generate() }
     }
+
+    fun getWinningNumber() {
+        OutputView.printWinningNumberInputMessage()
+        while (true) {
+            try {
+                val winningNumber = InputView.readWinningNumberInput()
+            } catch (e: IllegalArgumentException) {
+                println(e.message)
+            }
+        }
+    }
 }

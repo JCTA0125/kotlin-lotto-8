@@ -11,4 +11,8 @@ object OutputView {
         println("${lottos.size}개를 구매했습니다.")
         lottos.forEach { it.printLotto() }
     }
+
+    fun printWinningNumberInputMessage() {
+        println("당첨 번호를 입력해 주세요.")
+    }
 }
