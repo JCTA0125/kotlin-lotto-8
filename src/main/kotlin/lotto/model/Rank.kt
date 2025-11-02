@@ -19,5 +19,7 @@ enum class Rank(val matchCount: Int, val winnings: Int, val description: String)
                 else -> ZERO
             }
         }
+
+        fun ranks(): List<Rank> = listOf(FIFTH, FOURTH, THIRD, SECOND, FIRST)
     }
 }

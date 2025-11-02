@@ -1,6 +1,7 @@
 package lotto.view
 
 import lotto.Lotto
+import lotto.model.Rank
 
 object OutputView {
     fun printPriceInputMessage() {
@@ -18,5 +19,14 @@ object OutputView {
 
     fun printBonusNumberInputMessage() {
         println("보너스 번호를 입력해 주세요.")
+    }
+
+    fun printMatchResult(result: Map<Rank, Int>) {
+        println("당첨 통계")
+        println("---")
+        Rank.ranks().forEach { rank ->
+            val count = result[rank] ?: 0
+            println("${rank.description} - ${count}개")
+        }
     }
 }

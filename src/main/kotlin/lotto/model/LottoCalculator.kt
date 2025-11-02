@@ -18,9 +18,14 @@ class LottoCalculator(
         return result
     }
 
-    fun calculateRank(lotto: Lotto): Rank {
+    private fun calculateRank(lotto: Lotto): Rank {
         val matchCount = lotto.matchCount(winningNumbers)
         val hasBonus = lotto.contains(bonusNumber)
         return Rank.of(matchCount, hasBonus)
+    }
+
+    fun calculateRateOfReturn(result: Map<Rank, Int>, price: Int): Double {
+        val totalReturns = result.entries.sumOf { (rank, count) -> rank.winnings * count }
+        return (totalReturns.toDouble() / price) * 100
     }
 }
