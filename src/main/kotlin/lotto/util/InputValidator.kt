@@ -12,7 +12,6 @@ object InputValidator {
     fun validateWinningNumberInput(input: String): List<Int> {
         val numbers = input.split(",")
             .map { it.trim().toIntOrNull() ?: throw IllegalArgumentException("[ERROR] 숫자만 입력 가능합니다.") }
-        require(numbers.size == 6) { "[ERROR] 당첨 번호는 6개여야 합니다." }
         return numbers
     }
 
